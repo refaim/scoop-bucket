@@ -1,5 +1,5 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Offline SAPI voices for the CatChat addon in World of Warcraft Forever (native Windows installation)",
     "homepage": "https://github.com/daniilcathey/catvoice",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/daniilcathey/catvoice/releases/download/v0.1.0/CatVoice-Setup-0.1.0.exe#/setup.exe",
-            "hash": "72c30ad2d40fe7cf348be0df8ec9ba982d66a0065e9129ed7f334dc416f46de6"
+            "url": "https://github.com/daniilcathey/catvoice/releases/download/v0.2.0/CatVoice-Setup-0.2.0.exe#/setup.exe",
+            "hash": "82ed5ec55a530f5e25addbc6de3f4614365c10e48247b9e144c6cc41ec38dc9b"
         }
     },
     "pre_install": "if (!(is_admin)) { abort 'CatVoice requires administrator rights to register its SAPI engine, voices and certificate. Run Scoop from an elevated shell.' }",
