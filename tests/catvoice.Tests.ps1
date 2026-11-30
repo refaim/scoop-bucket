@@ -83,14 +83,17 @@ Describe 'CatVoice manifest' {
         Assert-MockCalled Invoke-ExternalCommand -Exactly 0 -Scope It
     }
 
-    It 'refuses unelevated <command> before Scoop unlinks the current version' -TestCases @(
+    It 'requests UniGetUI elevation for <command> before Scoop unlinks the current version' -TestCases @(
         @{ command = 'update' }
         @{ command = 'uninstall' }
     ) {
         param($command)
         $cmd = $command
         Mock is_admin { $false }
-        { & $hooks['pre-uninstall'] } | Should Throw 'administrator'
+        $message = ''
+        try { & $hooks['pre-uninstall'] } catch { $message = $_.Exception.Message }
+        # UniGetUI recognizes this case-sensitive substring and retries elevated.
+        $message.Contains('requires administrator rights') | Should Be $true
         Assert-MockCalled Invoke-ExternalCommand -Exactly 0 -Scope It
     }
 

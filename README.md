@@ -147,6 +147,10 @@ certificate. Install the [CatChat addon](https://github.com/daniilcathey/catvoic
 separately; use the CatVoice tray icon to stop the synthesizer or change startup.
 The actual installer is not launched by this repository's tests.
 
+For the first update from CatVoice 0.1.0 in UniGetUI, enable **Run as administrator**
+for that operation. The installed 0.1.0 manifest cannot trigger UniGetUI's automatic
+elevation retry; updating the bucket alone does not replace that saved hook.
+
 ## Updates
 
 `bifrost` packages the open-source HTTP gateway, including its built-in plugins and

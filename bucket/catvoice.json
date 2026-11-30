@@ -13,7 +13,7 @@
         }
     },
     "pre_install": "if (!(is_admin)) { abort 'CatVoice requires administrator rights to register its SAPI engine, voices and certificate. Run Scoop from an elevated shell.' }",
-    "pre_uninstall": "if (!(is_admin)) { abort 'CatVoice updates and removal require administrator rights. Run Scoop from an elevated shell.' }",
+    "pre_uninstall": "if (!(is_admin)) { abort 'CatVoice requires administrator rights for updates and removal. Run Scoop from an elevated shell.' }",
     "installer": {
         "file": "setup.exe",
         "args": [
