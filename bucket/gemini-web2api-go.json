@@ -1,16 +1,16 @@
 {
-    "version": "4.33.0",
+    "version": "4.33.1",
     "description": "Gemini web proxy with OpenAI-compatible and native Gemini APIs, MCP tools and an admin dashboard",
     "homepage": "https://github.com/zexadev/gemini-web2api-go",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.0/gemini-web2api-go_v4.33.0_windows_amd64.exe#/gemini-web2api-go.exe",
-            "hash": "3cf387136c1d2a033c96f372732d38c580cabf842212ddb5d2d75cbd0716ebc1"
+            "url": "https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_windows_amd64.exe#/gemini-web2api-go.exe",
+            "hash": "a3f624f2406b16d4f3623a605187a850d3eec3f74589de37434c7b761927749b"
         },
         "arm64": {
-            "url": "https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.0/gemini-web2api-go_v4.33.0_windows_arm64.exe#/gemini-web2api-go.exe",
-            "hash": "d928e462c2a366f389a945759bb90cb6a8d1427c47c58236dc2e3306ffe304f8"
+            "url": "https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_windows_arm64.exe#/gemini-web2api-go.exe",
+            "hash": "2f98543b25116987dec33709d2dbe014adf2ee68127bb95a9090528ddb2603a2"
         }
     },
     "pre_install": [
