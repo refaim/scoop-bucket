@@ -1,11 +1,11 @@
 {
-    "version": "4.7.13",
+    "version": "4.7.14",
     "description": "HermesProxy - connection proxy that lets modern WoW Classic clients play on legacy Vanilla/TBC/WotLK emulator cores (VMaNGOS, CMaNGOS, TrinityCore)",
     "homepage": "https://github.com/Xian55/HermesProxy",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/Xian55/HermesProxy/releases/download/v4.7.13/HermesProxy-Windows-v4.7.13.zip",
-    "hash": "adff9c2746752a07f915f71df4c042f780479562cfced0545a2ee1c5574454be",
-    "extract_dir": "HermesProxy-Windows-v4.7.13",
+    "url": "https://github.com/Xian55/HermesProxy/releases/download/v4.7.14/HermesProxy-Windows-v4.7.14.zip",
+    "hash": "ca7e5c897d23f2913811d413b6dd77b262384799cca4c6872825c5a577d5f0e5",
+    "extract_dir": "HermesProxy-Windows-v4.7.14",
     "pre_install": "Set-Content \"$dir\\hermesproxy.ps1\" -Value 'Push-Location $PSScriptRoot', 'try { & \"$PSScriptRoot\\HermesProxy.exe\" @args } finally { Pop-Location }'",
     "bin": "hermesproxy.ps1",
     "persist": [
