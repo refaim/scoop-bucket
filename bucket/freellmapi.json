@@ -1,12 +1,12 @@
 {
-    "version": "0.16.62",
+    "version": "0.16.64",
     "description": "FreeLLMAPI - desktop app and local OpenAI-compatible gateway with routing across LLM providers",
     "homepage": "https://github.com/tashfeenahmed/freellmapi",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.62/FreeLLMAPI-0.16.62-win.zip",
-            "hash": "42fcbd3bb9f9568879d4f07efaf737a6f8c9efdea3502497e34651a47e43e8e6"
+            "url": "https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.64/FreeLLMAPI-0.16.64-win.zip",
+            "hash": "c1c601380f9f7e357ac765d925304c48c79db8303a0abe73b0bf158428e009d0"
         }
     },
     "bin": [
