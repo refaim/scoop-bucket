@@ -42,6 +42,7 @@ scoop install refaim/nvencc
 | `ruffle` | Adobe Flash Player emulator for desktop SWF games and animations (Windows x64 + x86) | [ruffle-rs/ruffle](https://github.com/ruffle-rs/ruffle) |
 | `gemini-web2api-go` | Gemini web proxy with OpenAI/Gemini APIs, MCP tools and an admin dashboard (Windows x64 + arm64) | [zexadev/gemini-web2api-go](https://github.com/zexadev/gemini-web2api-go) |
 | `catvoice` | Offline SAPI voices for the CatChat WoW Forever addon (Windows x64, native installer) | [daniilcathey/catvoice](https://github.com/daniilcathey/catvoice) |
+| `zerohook` | Game overlay and background software controls with PC diagnostics (Windows x64) | [GS-ZeroHook/ZeroHook](https://github.com/GS-ZeroHook/ZeroHook) |
 
 `vp-bestsource`, `vp-vship` and `vp-bwdif` are VapourSynth plugins, not programs. The
 DLL stays inside the package directory - link it into your plugin path yourself. All
@@ -150,6 +151,18 @@ The actual installer is not launched by this repository's tests.
 For the first update from CatVoice 0.1.0 in UniGetUI, enable **Run as administrator**
 for that operation. The installed 0.1.0 manifest cannot trigger UniGetUI's automatic
 elevation retry; updating the bucket alone does not replace that saved hook.
+
+`zerohook` packages the official Windows x64 executable with a `zerohook` command
+and a **ZeroHook** Start menu shortcut. Installation does not run the app or apply
+its system changes; ZeroHook requests administrator rights when you launch it.
+Keep **Install updates automatically** disabled and decline in-app update
+installation; use Scoop to update the packaged executable. If you enable
+ZeroHook's own Auto-Run, launch the updated Scoop copy after each update so it can
+refresh its separate `%ProgramData%\ZeroHook` copy. Settings and logs under
+`%LOCALAPPDATA%\ZeroHook`, shared undo records and Auto-Run files under
+`%ProgramData%\ZeroHook` remain after Scoop uninstall. To undo applied changes and
+Auto-Run, use **Restore Everything** inside ZeroHook before removing it; manage
+Defender exclusions separately in the app.
 
 ## Updates
 

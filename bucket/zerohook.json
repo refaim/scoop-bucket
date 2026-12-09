@@ -1,0 +1,41 @@
+{
+    "version": "1.3.8",
+    "description": "Manage game overlay hooks and background software, with live DLL detection, PC diagnostics and reversible changes",
+    "homepage": "https://github.com/GS-ZeroHook/ZeroHook",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GS-ZeroHook/ZeroHook/releases/download/v1.3.8/ZeroHook.exe",
+            "hash": "f012586c414047026e1c98eff678fdc9cbc785e227e0aba19516200cf4fbb47f"
+        }
+    },
+    "bin": "ZeroHook.exe",
+    "shortcuts": [
+        [
+            "ZeroHook.exe",
+            "ZeroHook"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/GS-ZeroHook/ZeroHook/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "download/v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)/ZeroHook\\.exe(?=\"|$)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GS-ZeroHook/ZeroHook/releases/download/v$version/ZeroHook.exe",
+                "hash": {
+                    "url": "https://api.github.com/repos/GS-ZeroHook/ZeroHook/releases/tags/v$version",
+                    "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Launch ZeroHook from the Start menu or run zerohook. Windows 10/11 x64 is required; the app requests administrator rights when launched. Scoop installation only copies the executable and creates its command and shortcut.",
+        "Use Scoop for updates: leave 'Install updates automatically' disabled and decline in-app update installation, which can replace the executable inside Scoop's version folder. If you enable Auto-Run in ZeroHook, launch the updated Scoop copy after each update to refresh its separate copy in %ProgramData%\\ZeroHook.",
+        "Settings and logs are stored in %LOCALAPPDATA%\\ZeroHook; shared undo records and Auto-Run files are in %ProgramData%\\ZeroHook. These locations survive Scoop updates and uninstall.",
+        "Scoop uninstall does not undo ZeroHook's system changes or remove its Auto-Run tasks. Use 'Restore Everything' and the Defender Exclusions controls inside ZeroHook for rollback before removing the package."
+    ]
+}
