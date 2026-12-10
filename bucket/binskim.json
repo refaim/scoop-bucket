@@ -1,10 +1,10 @@
 {
-    "version": "4.4.9.14",
+    "version": "4.4.9.15",
     "description": "BinSkim - Microsoft's binary static analysis tool checking PE/ELF binaries for security hardening",
     "homepage": "https://github.com/microsoft/binskim",
     "license": "MIT",
-    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.binskim/4.4.9.14/microsoft.codeanalysis.binskim.4.4.9.14.nupkg#/binskim.zip",
-    "hash": "ea2f48ed02e6d7ff569614d0895b80c2669fbc261c8b386639de551af049bcf4",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.binskim/4.4.9.15/microsoft.codeanalysis.binskim.4.4.9.15.nupkg#/binskim.zip",
+    "hash": "6bad489d5878486559556a8dbea39cb5099a4421ce7bfe5e7771337de59f5991",
     "extract_dir": "tools\\win-x64",
     "bin": "BinSkim.exe",
     "checkver": {
