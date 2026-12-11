@@ -1,12 +1,12 @@
 {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "description": "Bifrost AI gateway with an OpenAI-compatible API and built-in web interface",
     "homepage": "https://github.com/maximhq/bifrost",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://downloads.getmaxim.ai/bifrost/v2.9.0/windows/amd64/bifrost-http.exe",
-            "hash": "1619f59bbc1744a5b5a5869afcef2176d8544c90eabbef34c81f601b4f240151"
+            "url": "https://downloads.getmaxim.ai/bifrost/v2.9.1/windows/amd64/bifrost-http.exe",
+            "hash": "15dcc5912a5b1c4c496909d3e3050365a0e0f8a49cfe1941e4d3346d21a30183"
         }
     },
     "bin": [
