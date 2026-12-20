@@ -1,12 +1,12 @@
 {
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "Manage game overlay hooks and background software, with live DLL detection, PC diagnostics and reversible changes",
     "homepage": "https://github.com/GS-ZeroHook/ZeroHook",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GS-ZeroHook/ZeroHook/releases/download/v1.4.3/ZeroHook.exe",
-            "hash": "a7c81f592e4077ed00bf3fd05171b5fcfe878279065b7d62892a843337d0da2e"
+            "url": "https://github.com/GS-ZeroHook/ZeroHook/releases/download/v1.4.4/ZeroHook.exe",
+            "hash": "80c1c3b61d2e85217f14006715aae82f7e009cda5a630df8abe8817f988f83fd"
         }
     },
     "bin": "ZeroHook.exe",
