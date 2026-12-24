@@ -184,8 +184,9 @@ rather than the tag, so a release is only accepted if it actually contains the f
 the manifest needs. Eleven exceptions: `xdoc2txt` (no GitHub) scrapes the x64 zip link
 off the ebstudio.info homepage; `vp-bwdif` (upstream ships binaries only as PyPI
 wheels since r5) queries the PyPI JSON API for the win_amd64 wheel URL and hash;
-`vdf` tracks a rolling nightly release, so its version is the asset's build date
-taken from the GitHub release API and every date bump re-hashes the same URL;
+`vdf` tracks the rolling `4.1.x` release. Its version uses the UTC timestamp of
+`GUI-win-x64.zip` (`YYYY.MM.DD.HHmmss`) so Excavator picks up same-day rebuilds
+and their SHA-256 digests from GitHub.
 `binskim` (binaries ship only on NuGet) watches the NuGet version index, which is
 the same feed the nupkg is downloaded from; the four NirSoft utilities read the
 version out of NirSoft's PAD manifest, since their download URLs are versionless and
