@@ -43,6 +43,7 @@ scoop install refaim/nvencc
 | `gemini-web2api-go` | Gemini web proxy with OpenAI/Gemini APIs, MCP tools and an admin dashboard (Windows x64 + arm64) | [zexadev/gemini-web2api-go](https://github.com/zexadev/gemini-web2api-go) |
 | `catvoice` | Offline SAPI voices for the CatChat WoW Forever addon (Windows x64, native installer) | [daniilcathey/catvoice](https://github.com/daniilcathey/catvoice) |
 | `zerohook` | Game overlay and background software controls with PC diagnostics (Windows x64) | [GS-ZeroHook/ZeroHook](https://github.com/GS-ZeroHook/ZeroHook) |
+| `basalt` | Local inference engine and web console for NVIDIA Blackwell (Windows x64 + ARM64) | [jesdga95/basalt](https://github.com/jesdga95/basalt) |
 
 `vp-bestsource`, `vp-vship` and `vp-bwdif` are VapourSynth plugins, not programs. The
 DLL stays inside the package directory - link it into your plugin path yourself. All
@@ -163,6 +164,27 @@ refresh its separate `%ProgramData%\ZeroHook` copy. Settings and logs under
 `%ProgramData%\ZeroHook` remain after Scoop uninstall. To undo applied changes and
 Auto-Run, use **Restore Everything** inside ZeroHook before removing it; manage
 Defender exclusions separately in the app.
+
+`refaim/basalt` provides the official `basalt`, `basalt-bench`, `basalt-device`
+and `basalt-vision` commands. Each version uses `main/uv` and the release's
+`uv.lock` to prepare a private Python environment. uv can download a compatible
+Python interpreter if needed. Basalt uses the existing NVIDIA driver and
+cuBLAS 13 DLLs on PATH. See the [Windows requirements](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md#release-archives)
+and run `basalt doctor` to check them.
+
+The first install creates `user-data/basalt_config.json` with the
+[upstream Qwen4 example](https://github.com/jesdga95/basalt/blob/main/docs/install.md).
+Put [the model pack](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/main)
+in `user-data/models` or edit the config to point to your own pack. Model paths
+are relative to the config. From PowerShell, start the server with
+
+```powershell
+basalt serve --config "$(scoop prefix basalt)\user-data\basalt_config.json"
+```
+
+Open <http://127.0.0.1:8080/>. Stop the server before updating. Scoop persists
+the whole `user-data` directory so web console edits that replace the config file,
+its backup, usage totals and model packs survive updates.
 
 ## Updates
 

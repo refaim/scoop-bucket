@@ -1,0 +1,68 @@
+{
+    "version": "0.11.0",
+    "description": "Local inference engine for NVIDIA Blackwell GPUs with a web console and OpenAI and Anthropic APIs",
+    "homepage": "https://github.com/jesdga95/basalt",
+    "license": "MIT",
+    "depends": "main/uv",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jesdga95/basalt/releases/download/v0.11.0/basalt-v0.11.0-windows-x64.zip",
+            "hash": "9858b53058cb57808cb44b49049cc90360767dee3efe430eceeefa06fdb1db65",
+            "extract_dir": "basalt-v0.11.0-windows-x64"
+        },
+        "arm64": {
+            "url": "https://github.com/jesdga95/basalt/releases/download/v0.11.0/basalt-v0.11.0-windows-arm64.zip",
+            "hash": "ea50cdd760b3433482ca5d22a0e5e05864d06523fc2e59cc18e4d6fd2f894dfc",
+            "extract_dir": "basalt-v0.11.0-windows-arm64"
+        }
+    },
+    "pre_install": [
+        "$previousEnv = $env:UV_PROJECT_ENVIRONMENT",
+        "try {",
+        "    $env:UV_PROJECT_ENVIRONMENT = \"$dir\\.venv\"",
+        "    uv sync --locked --no-active --directory \"$dir\"",
+        "    if ($LASTEXITCODE -ne 0) { throw \"Basalt uv sync failed (exit code $LASTEXITCODE).\" }",
+        "} finally {",
+        "    $env:UV_PROJECT_ENVIRONMENT = $previousEnv",
+        "}",
+        "$data = \"$persist_dir\\user-data\"",
+        "New-Item -ItemType Directory -Path \"$data\\models\" -Force -ErrorAction Stop | Out-Null",
+        "$config = \"$data\\basalt_config.json\"",
+        "if (!(Test-Path -LiteralPath $config)) {",
+        "    Set-Content -LiteralPath $config -Encoding Ascii -ErrorAction Stop -Value '{\"version\":2,\"models\":[{\"model\":\"models/Qwen4-35B-A3B-NVFP4.basalt\",\"alias\":\"qwen4\",\"gpu\":0,\"kv\":\"int8\",\"max-context\":8192}],\"server\":{\"host\":\"127.0.0.1\",\"port\":8080}}'",
+        "}"
+    ],
+    "bin": [
+        "bin\\basalt.exe",
+        "bin\\basalt-bench.exe",
+        "bin\\basalt-device.exe",
+        "bin\\basalt-vision.exe"
+    ],
+    "persist": "user-data",
+    "checkver": {
+        "github": "https://api.github.com/repos/jesdga95/basalt/releases/latest",
+        "jsonpath": "$.assets[?(@.state == 'uploaded')].browser_download_url",
+        "regex": "(?s)^(?=.*/download/v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)/basalt-v\\k<version>-windows-x64\\.zip\").*/download/v\\k<version>/basalt-v\\k<version>-windows-arm64\\.zip\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jesdga95/basalt/releases/download/v$version/basalt-v$version-windows-x64.zip",
+                "extract_dir": "basalt-v$version-windows-x64"
+            },
+            "arm64": {
+                "url": "https://github.com/jesdga95/basalt/releases/download/v$version/basalt-v$version-windows-arm64.zip",
+                "extract_dir": "basalt-v$version-windows-arm64"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/jesdga95/basalt/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+        }
+    },
+    "notes": [
+        "Requires NVIDIA Blackwell and cuBLAS 13 (cublas64_13.dll and cublasLt64_13.dll on PATH). Use driver R580+ on x64 or R616+ and CUDA 13.4+ on ARM64. Run basalt doctor to check your setup.",
+        "Edit \"$persist_dir\\user-data\\basalt_config.json\" and put model packs in \"$persist_dir\\user-data\\models\". The sample uses Qwen4-35B-A3B-NVFP4.basalt. Models and CUDA libraries are not downloaded.",
+        "Start with basalt serve --config \"$persist_dir\\user-data\\basalt_config.json\" and open http://127.0.0.1:8080. Stop the server before updating."
+    ]
+}
