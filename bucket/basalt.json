@@ -1,19 +1,19 @@
 {
-    "version": "0.11.0",
+    "version": "0.12.0",
     "description": "Local inference engine for NVIDIA Blackwell GPUs with a web console and OpenAI and Anthropic APIs",
     "homepage": "https://github.com/jesdga95/basalt",
     "license": "MIT",
     "depends": "main/uv",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jesdga95/basalt/releases/download/v0.11.0/basalt-v0.11.0-windows-x64.zip",
-            "hash": "9858b53058cb57808cb44b49049cc90360767dee3efe430eceeefa06fdb1db65",
-            "extract_dir": "basalt-v0.11.0-windows-x64"
+            "url": "https://github.com/jesdga95/basalt/releases/download/v0.12.0/basalt-v0.12.0-windows-x64.zip",
+            "hash": "80cb6ca543be672c2c8e9bbd63cfaf6680dfaf6cd9686bf8a2d43c2adaf626a8",
+            "extract_dir": "basalt-v0.12.0-windows-x64"
         },
         "arm64": {
-            "url": "https://github.com/jesdga95/basalt/releases/download/v0.11.0/basalt-v0.11.0-windows-arm64.zip",
-            "hash": "ea50cdd760b3433482ca5d22a0e5e05864d06523fc2e59cc18e4d6fd2f894dfc",
-            "extract_dir": "basalt-v0.11.0-windows-arm64"
+            "url": "https://github.com/jesdga95/basalt/releases/download/v0.12.0/basalt-v0.12.0-windows-arm64.zip",
+            "hash": "da57167f61ac09960415403832fba00fb7cae7e7e32e098903de5ccac2eb9bca",
+            "extract_dir": "basalt-v0.12.0-windows-arm64"
         }
     },
     "pre_install": [
