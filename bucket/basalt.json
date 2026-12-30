@@ -1,5 +1,5 @@
 {
-    "version": "0.12.0",
+    "version": "0.12.0+scoop.1",
     "description": "Local inference engine for NVIDIA Blackwell GPUs with a web console and OpenAI and Anthropic APIs",
     "homepage": "https://github.com/jesdga95/basalt",
     "license": "MIT",
@@ -17,13 +17,23 @@
         }
     },
     "pre_install": [
+        "$venv = \"$persist_dir\\.venv\"",
         "$previousEnv = $env:UV_PROJECT_ENVIRONMENT",
         "try {",
-        "    $env:UV_PROJECT_ENVIRONMENT = \"$dir\\.venv\"",
-        "    uv sync --locked --no-active --directory \"$dir\"",
+        "    $env:UV_PROJECT_ENVIRONMENT = $venv",
+        "    uv sync --locked --inexact --no-active --directory \"$dir\"",
         "    if ($LASTEXITCODE -ne 0) { throw \"Basalt uv sync failed (exit code $LASTEXITCODE).\" }",
         "} finally {",
         "    $env:UV_PROJECT_ENVIRONMENT = $previousEnv",
+        "}",
+        "if ($architecture -eq '64bit') {",
+        "    'nvidia-cublas==13.0.2.14 --hash=sha256:5f7a90456b1392db60e28719547ba6e00696bfa81304b6887cf287f9edf2c1d7' | uv pip install --python \"$venv\\Scripts\\python.exe\" --no-deps --only-binary :all: --require-hashes -r -",
+        "    if ($LASTEXITCODE -ne 0) { throw \"Basalt cuBLAS installation failed (exit code $LASTEXITCODE).\" }",
+        "    $lib = \"$venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64\"",
+        "    $libraries = Get-Item -LiteralPath \"$lib\\cublas64_13.dll\", \"$lib\\cublasLt64_13.dll\" -ErrorAction Stop",
+        "    foreach ($dll in $libraries) {",
+        "        New-Item -ItemType HardLink -Path \"$dir\\bin\\$($dll.Name)\" -Value $dll.FullName -ErrorAction Stop | Out-Null",
+        "    }",
         "}",
         "$data = \"$persist_dir\\user-data\"",
         "New-Item -ItemType Directory -Path \"$data\\models\" -Force -ErrorAction Stop | Out-Null",
@@ -38,31 +48,36 @@
         "bin\\basalt-device.exe",
         "bin\\basalt-vision.exe"
     ],
-    "persist": "user-data",
+    "persist": [
+        "user-data",
+        ".venv"
+    ],
     "checkver": {
         "github": "https://api.github.com/repos/jesdga95/basalt/releases/latest",
         "jsonpath": "$.assets[?(@.state == 'uploaded')].browser_download_url",
-        "regex": "(?s)^(?=.*/download/v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)/basalt-v\\k<version>-windows-x64\\.zip\").*/download/v\\k<version>/basalt-v\\k<version>-windows-arm64\\.zip\""
+        "regex": "(?s)^(?=.*/download/v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)/basalt-v\\k<version>-windows-x64\\.zip\").*/download/v\\k<version>/basalt-v\\k<version>-windows-arm64\\.zip\".*$",
+        "replace": "${version}+scoop.1"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/jesdga95/basalt/releases/download/v$version/basalt-v$version-windows-x64.zip",
-                "extract_dir": "basalt-v$version-windows-x64"
+                "url": "https://github.com/jesdga95/basalt/releases/download/v$matchHead/basalt-v$matchHead-windows-x64.zip",
+                "extract_dir": "basalt-v$matchHead-windows-x64"
             },
             "arm64": {
-                "url": "https://github.com/jesdga95/basalt/releases/download/v$version/basalt-v$version-windows-arm64.zip",
-                "extract_dir": "basalt-v$version-windows-arm64"
+                "url": "https://github.com/jesdga95/basalt/releases/download/v$matchHead/basalt-v$matchHead-windows-arm64.zip",
+                "extract_dir": "basalt-v$matchHead-windows-arm64"
             }
         },
         "hash": {
-            "url": "https://api.github.com/repos/jesdga95/basalt/releases/tags/v$version",
+            "url": "https://api.github.com/repos/jesdga95/basalt/releases/tags/v$matchHead",
             "jsonpath": "$.assets[?(@.name == '$basename')].digest"
         }
     },
     "notes": [
-        "Requires NVIDIA Blackwell and cuBLAS 13 (cublas64_13.dll and cublasLt64_13.dll on PATH). Use driver R580+ on x64 or R616+ and CUDA 13.4+ on ARM64. Run basalt doctor to check your setup.",
-        "Edit \"$persist_dir\\user-data\\basalt_config.json\" and put model packs in \"$persist_dir\\user-data\\models\". The sample uses Qwen4-35B-A3B-NVFP4.basalt. Models and CUDA libraries are not downloaded.",
+        "Requires NVIDIA Blackwell. On x64, uv installs cuBLAS 13.0.2.14 in Basalt's private environment and Scoop hard-links both DLLs beside basalt.exe. Use driver R580+.",
+        "On ARM64, use driver R616+ and provide CUDA 13.4+ cuBLAS libraries cublas64_13.dll and cublasLt64_13.dll on PATH. Run basalt doctor to check your setup.",
+        "Edit \"$persist_dir\\user-data\\basalt_config.json\" and put model packs in \"$persist_dir\\user-data\\models\". The sample uses Qwen4-35B-A3B-NVFP4.basalt. Download models separately.",
         "Start with basalt serve --config \"$persist_dir\\user-data\\basalt_config.json\" and open http://127.0.0.1:8080. Stop the server before updating."
     ]
 }

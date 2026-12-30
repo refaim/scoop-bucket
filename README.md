@@ -166,11 +166,20 @@ Auto-Run, use **Restore Everything** inside ZeroHook before removing it; manage
 Defender exclusions separately in the app.
 
 `refaim/basalt` provides the official `basalt`, `basalt-bench`, `basalt-device`
-and `basalt-vision` commands. Each version uses `main/uv` and the release's
-`uv.lock` to prepare a private Python environment. uv can download a compatible
-Python interpreter if needed. Basalt uses the existing NVIDIA driver and
-cuBLAS 13 DLLs on PATH. See the [Windows requirements](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md#release-archives)
-and run `basalt doctor` to check them.
+and `basalt-vision` commands. Scoop persists Basalt's private `.venv` and uses
+`main/uv` to sync it with each release's `uv.lock`. uv can download a compatible
+Python interpreter if needed.
+
+On Windows x64, uv also installs the SHA-256-pinned
+[NVIDIA cuBLAS 13.0.2.14 wheel](https://pypi.org/project/nvidia-cublas/13.0.2.14/#files)
+(402 MB on first download). Scoop creates hard links to `cublas64_13.dll` and
+`cublasLt64_13.dll` next to the executables on each install and update. This
+requires the app and persist directories to be on the same volume. The existing
+CUDA Toolkit and PATH stay unchanged. Windows ARM64 still needs the ARM64
+cuBLAS DLLs from CUDA 13.4 or newer on PATH. See the
+[Windows requirements](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md#release-archives)
+and run `basalt doctor` to check your setup. The `+scoop.1` suffix identifies
+the packaging revision. Downloads use the original release tag.
 
 The first install creates `user-data/basalt_config.json` with the
 [upstream Qwen4 example](https://github.com/jesdga95/basalt/blob/main/docs/install.md).
